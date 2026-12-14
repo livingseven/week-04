@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: task-api-week04
+  # 数据源：优先读环境变量，Linux 电脑上不用改代码，改环境变量即可
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/taskdb?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  # 表由 init.sql 手动创建，保证「清空数据库后能重新建表」可控
+  sql:
+    init:
+      mode: never
+
+server:
+  port: 8080
+
+mybatis-plus:
+  configuration:
+    # 下划线转驼峰：关联查询的列别名 task_title -> VO 的 taskTitle
+    map-underscore-to-camel-case: true
+    # 控制台打印 SQL，方便课堂核对关联查询/分页真的执行了
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
